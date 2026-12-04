@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "intermediate-clevis",
+  "title": "Fork clevis with round shank",
+  "level": "intermediate",
+  "domain": "linkages",
+  "tags": ["prismatic", "fork", "blind-hole", "rounded-ends"],
+  "prompt": "A fork clevis. The body is 50 mm long, 30 mm wide and 24 mm high. A round shank, 16 mm in diameter and 30 mm long, projects from the centre of the back face, so the whole part is 80 mm long. At the other end a slot 12 mm wide, centred on the 30 mm width, is cut through the full height, 32 mm deep from the tip with a flat bottom, leaving two lugs 9 mm thick. The lug tips are fully rounded with a 12 mm radius when seen from the side, centred on the pin hole. The pin hole is 10 mm in diameter, passes square through both lugs across the width, and sits 12 mm from the tip at mid-height. A blind hole 8.5 mm in diameter and 20 mm deep with a flat bottom is drilled into the end of the shank on its axis.",
+  "frame": {
+    "description": "Shank axis along X at Z = 12, back face of the body at X = 0, pin axis along Y.",
+    "min": [-30.0, -15.0, 0.0],
+    "max": [50.0, 15.0, 24.0]
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Body 50 x 30 x 24 mm with a 16 mm shank, 30 mm long, on the centre of the back face"
+    },
+    {"id": "R2", "text": "Central slot 12 mm wide and 32 mm deep"},
+    {"id": "R3", "text": "Lug tips rounded to 12 mm radius about the pin hole"},
+    {"id": "R4", "text": "10 mm pin hole through both lugs, 12 mm from the tip at mid-height"},
+    {"id": "R5", "text": "Blind hole 8.5 mm diameter, 20 mm deep in the shank"},
+    {"id": "R6", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "single-solid", "type": "solid", "verifies": ["R1", "R2", "R3", "R4", "R5"], "count": 1},
+    {"id": "overall-size", "type": "size", "verifies": ["R1"], "size": [80.0, 30.0, 24.0]},
+    {
+      "id": "holes",
+      "type": "rounds",
+      "verifies": ["R4", "R5"],
+      "kind": "hole",
+      "features": [
+        {"diameter": 10, "from": [38.0, -15.0, 12.0], "to": [38.0, -6.0, 12.0]},
+        {"diameter": 10, "from": [38.0, 6.0, 12.0], "to": [38.0, 15.0, 12.0]},
+        {"diameter": 8.5, "from": [-30.0, 0.0, 12.0], "to": [-10.0, 0.0, 12.0]}
+      ]
+    },
+    {
+      "id": "shank-and-tips",
+      "type": "rounds",
+      "verifies": ["R1", "R3"],
+      "kind": "boss",
+      "features": [
+        {"diameter": 16, "from": [-30.0, 0.0, 12.0], "to": [0.0, 0.0, 12.0]},
+        {"diameter": 24, "from": [38.0, -15.0, 12.0], "to": [38.0, -6.0, 12.0], "coverage": [0.45, 0.55]},
+        {"diameter": 24, "from": [38.0, 6.0, 12.0], "to": [38.0, 15.0, 12.0], "coverage": [0.45, 0.55]}
+      ]
+    },
+    {
+      "id": "slot",
+      "type": "probes",
+      "verifies": ["R2"],
+      "lines": [
+        {"origin": [25, 0, 12], "direction": [0, 1, 0], "solid": [[-15.0, -6.0], [6.0, 15.0]]},
+        {"origin": [0, 0, 3], "direction": [1, 0, 0], "solid": [[0.0, 18.0]]}
+      ]
+    },
+    {"id": "volume", "type": "volume", "verifies": ["R1", "R2", "R3", "R4", "R5"], "value": 29154.745},
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4", "R5", "R6"],
+      "reference": "reference.step"
+    }
+  ]
+}

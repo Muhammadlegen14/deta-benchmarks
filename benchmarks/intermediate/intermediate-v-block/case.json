@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "intermediate-v-block",
+  "title": "Vee block with relief slot",
+  "level": "intermediate",
+  "domain": "fixtures and tooling",
+  "tags": ["prismatic", "vee-groove", "undercut-relief"],
+  "prompt": "A machinist's vee block, 60 mm long, 50 mm wide and 40 mm high. A 90 degree vee runs the full length of the top face on the centreline, 30 mm wide where it meets the top. A relief slot, 3 mm wide, runs along the bottom of the vee for the full length, with a flat floor 20 mm below the top face. Each long side face has a clamping groove running the full length: 8 mm high, 6 mm deep, with its lower edge 10 mm above the base. All edges sharp.",
+  "frame": {
+    "description": "Length along X from 0, width centred on Y, base at Z = 0, vee opening towards +Z.",
+    "min": [0.0, -25.0, 0.0],
+    "max": [60.0, 25.0, 40.0]
+  },
+  "requirements": [
+    {"id": "R1", "text": "Block 60 x 50 x 40 mm"},
+    {"id": "R2", "text": "Central 90 degree vee, 30 mm wide at the top"},
+    {"id": "R3", "text": "Relief slot 3 mm wide, floor 20 mm below the top"},
+    {"id": "R4", "text": "Clamping grooves 8 x 6 mm on both sides, lower edge 10 mm above the base"},
+    {"id": "R5", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "single-solid", "type": "solid", "verifies": ["R1", "R2", "R3", "R4"], "count": 1},
+    {"id": "overall-size", "type": "size", "verifies": ["R1"], "size": [60.0, 50.0, 40.0]},
+    {
+      "id": "profile-section",
+      "type": "section",
+      "verifies": ["R2", "R3", "R4"],
+      "origin": [25, 0, 0],
+      "normal": [1, 0, 0],
+      "area": 1661.75
+    },
+    {
+      "id": "profile-lines",
+      "type": "probes",
+      "verifies": ["R2", "R3", "R4"],
+      "lines": [
+        {"origin": [30, 0, 0], "direction": [0, 0, 1], "solid": [[0.0, 20.0]]},
+        {"origin": [30, 10, 0], "direction": [0, 0, 1], "solid": [[0.0, 35.0]]},
+        {"origin": [30, 5, 0], "direction": [0, 0, 1], "solid": [[0.0, 30.0]]},
+        {"origin": [30, 0, 14], "direction": [0, 1, 0], "solid": [[-19.0, 19.0]]},
+        {"origin": [30, 22, 0], "direction": [0, 0, 1], "solid": [[0.0, 10.0], [18.0, 40.0]]},
+        {"origin": [30, -22, 0], "direction": [0, 0, 1], "solid": [[0.0, 10.0], [18.0, 40.0]]},
+        {"origin": [30, 0, 22], "direction": [0, 1, 0], "solid": [[-25.0, -1.5], [1.5, 25.0]]}
+      ]
+    },
+    {"id": "volume", "type": "volume", "verifies": ["R1", "R2", "R3", "R4"], "value": 99705.0},
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4", "R5"],
+      "reference": "reference.step"
+    }
+  ]
+}

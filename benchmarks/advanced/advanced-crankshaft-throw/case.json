@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "advanced-crankshaft-throw",
+  "title": "Single-throw crankshaft",
+  "level": "advanced",
+  "domain": "engines and pumps",
+  "tags": ["offset-axis", "stacked-solids", "deep-hole"],
+  "prompt": "A single-throw crankshaft made as one solid piece, with its main axis along X. Starting at X = 0: a main journal 20 mm in diameter and 25 mm long, a web 10 mm thick, a crankpin 16 mm in diameter and 18 mm long, a second identical web 10 mm thick, and a second main journal 20 mm in diameter and 25 mm long. That makes 88 mm overall. The crankpin axis is parallel to the main axis and offset from it by 20 mm towards +Z. Each web is a flat plate with fully rounded ends: 32 mm wide, with one 16 mm end radius centred on the main axis and the other centred on the crankpin axis. A 6 mm lightening hole is drilled along the crankpin axis, right through both webs and the crankpin. No fillets, chamfers or counterweights.",
+  "frame": {
+    "description": "Main axis along X at Y = Z = 0, crankpin offset towards +Z.",
+    "min": [0.0, -16.0, -16.0],
+    "max": [88.0, 16.0, 36.0]
+  },
+  "requirements": [
+    {"id": "R1", "text": "Main journals 20 mm diameter, 25 mm long, coaxial"},
+    {"id": "R2", "text": "Crankpin 16 mm diameter, 18 mm long"},
+    {"id": "R3", "text": "Crankpin offset 20 mm from the main axis"},
+    {"id": "R4", "text": "Webs 10 mm thick, 32 mm wide, ends rounded about both axes"},
+    {"id": "R5", "text": "6 mm hole through both webs and the crankpin on the crankpin axis"},
+    {"id": "R6", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "single-solid", "type": "solid", "verifies": ["R1", "R2", "R3", "R4", "R5"], "count": 1},
+    {"id": "overall-size", "type": "size", "verifies": ["R1", "R2", "R3", "R4"], "size": [88.0, 32.0, 52.0]},
+    {
+      "id": "journals-and-webs",
+      "type": "rounds",
+      "verifies": ["R1", "R2", "R3", "R4"],
+      "kind": "boss",
+      "features": [
+        {"diameter": 20, "from": [0.0, 0.0, 0.0], "to": [25.0, 0.0, 0.0]},
+        {"diameter": 20, "from": [63.0, 0.0, 0.0], "to": [88.0, 0.0, 0.0]},
+        {"diameter": 16, "from": [35.0, 0.0, 20.0], "to": [53.0, 0.0, 20.0]},
+        {"diameter": 32, "from": [25.0, 0.0, 0.0], "to": [35.0, 0.0, 0.0], "coverage": [0.45, 0.55]},
+        {"diameter": 32, "from": [25.0, 0.0, 20.0], "to": [35.0, 0.0, 20.0], "coverage": [0.45, 0.55]},
+        {"diameter": 32, "from": [53.0, 0.0, 0.0], "to": [63.0, 0.0, 0.0], "coverage": [0.45, 0.55]},
+        {"diameter": 32, "from": [53.0, 0.0, 20.0], "to": [63.0, 0.0, 20.0], "coverage": [0.45, 0.55]}
+      ]
+    },
+    {
+      "id": "drilling",
+      "type": "rounds",
+      "verifies": ["R5"],
+      "kind": "hole",
+      "features": [{"diameter": 6, "from": [25.0, 0.0, 20.0], "to": [63.0, 0.0, 20.0]}]
+    },
+    {
+      "id": "web-gap",
+      "type": "probes",
+      "verifies": ["R2", "R4"],
+      "lines": [
+        {"origin": [0, 0, 32], "direction": [1, 0, 0], "solid": [[25.0, 35.0], [53.0, 63.0]]},
+        {"origin": [30, 0, 10], "direction": [0, 1, 0], "solid": [[-16.0, 16.0]]}
+      ]
+    },
+    {"id": "volume", "type": "volume", "verifies": ["R1", "R2", "R3", "R4", "R5"], "value": 47137.608},
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4", "R5", "R6"],
+      "reference": "reference.step"
+    }
+  ]
+}

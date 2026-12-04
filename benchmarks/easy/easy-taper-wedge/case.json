@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "easy-taper-wedge",
+  "title": "Tapered wedge with a bolt hole",
+  "level": "easy",
+  "domain": "fixtures and tooling",
+  "tags": ["prismatic", "taper", "through-hole"],
+  "prompt": "A leveling wedge with a flat rectangular base, 60 mm long and 30 mm wide. It is 12 mm thick at one end and tapers in a straight line to 4 mm thick at the other end. One 6 mm hole runs straight through, square to the flat base, on the centre of the width and 20 mm from the thick end.",
+  "frame": {
+    "description": "Base on Z = 0, thick end at X = 0, width along Y from 0 to 30.",
+    "min": [0.0, 0.0, 0.0],
+    "max": [60.0, 30.0, 12.0]
+  },
+  "requirements": [
+    {"id": "R1", "text": "Base 60 x 30 mm"},
+    {"id": "R2", "text": "Straight taper from 12 mm to 4 mm thick along the length"},
+    {"id": "R3", "text": "6 mm hole square to the base, 20 mm from the thick end, on the centre of the width"},
+    {"id": "R4", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "single-solid", "type": "solid", "verifies": ["R1", "R2", "R3"], "count": 1},
+    {"id": "overall-size", "type": "size", "verifies": ["R1", "R2"], "size": [60.0, 30.0, 12.0]},
+    {
+      "id": "hole",
+      "type": "rounds",
+      "verifies": ["R3"],
+      "kind": "hole",
+      "features": [{"diameter": 6, "from": [20.0, 15.0, 0.0], "to": [20.0, 15.0, 9.7333]}]
+    },
+    {
+      "id": "taper",
+      "type": "probes",
+      "verifies": ["R2"],
+      "lines": [
+        {"origin": [10, 5, 0], "direction": [0, 0, 1], "solid": [[0.0, 10.6667]]},
+        {"origin": [50, 5, 0], "direction": [0, 0, 1], "solid": [[0.0, 5.3333]]}
+      ]
+    },
+    {"id": "volume", "type": "volume", "verifies": ["R1", "R2", "R3"], "value": 14136.106},
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4"],
+      "reference": "reference.step"
+    }
+  ]
+}

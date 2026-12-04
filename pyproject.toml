@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "deta-benchmarks"
+dynamic = ["version"]
+description = "An open benchmark suite for automated CAD generation: natural-language tasks, engineering specifications, reference STEP files and a geometry grader."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+authors = [{ name = "Abdullah Imran" }]
+keywords = ["cad", "benchmark", "step", "computational-geometry", "mechanical-engineering", "text-to-cad"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = [
+  "cadquery-ocp>=7.8,<8",
+  "jsonschema>=4.18",
+  "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+# CadQuery builds the reference models. The grader does not use it.
+dev = ["cadquery>=2.6,<3", "pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+deta-bench = "deta_benchmarks.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Muhammadlegen14/deta-benchmarks"
+Issues = "https://github.com/Muhammadlegen14/deta-benchmarks/issues"
+Changelog = "https://github.com/Muhammadlegen14/deta-benchmarks/blob/main/CHANGELOG.md"
+"DETA Facture" = "https://detafacture.com"
+
+[tool.hatch.version]
+path = "src/deta_benchmarks/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/deta_benchmarks"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"benchmarks" = "deta_benchmarks/benchmarks"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/.github", "/reports"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["B905", "S603"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]

@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "advanced-connecting-rod",
+  "title": "Connecting rod with I-section shank",
+  "level": "advanced",
+  "domain": "engines and pumps",
+  "tags": ["merged-cylinders", "pocket", "i-section"],
+  "prompt": "A one-piece connecting rod. The big end is a ring 44 mm outside with a 30 mm bore. The small end is a ring 24 mm outside with a 14 mm bore. The two bores are parallel, 90 mm apart centre to centre, and both rings are 20 mm thick. A straight shank joins the rings along the line of centres. It is 16 mm wide and 12 mm thick, centred on the ring thickness, and runs into the outside of each ring. Both flat faces of the shank have a rectangular pocket with sharp corners, 8 mm wide, 3 mm deep and 44 mm long, centred on the shank width, leaving a 6 mm web and giving an I-shaped cross-section. The pockets start 28 mm from the big end centre and finish 72 mm from it. No fillets and no split line.",
+  "frame": {
+    "description": "Big end centre at the origin, small end towards +X, bores along Z, mid-thickness at Z = 0.",
+    "min": [-22.0, -22.0, -10.0],
+    "max": [102.0, 22.0, 10.0]
+  },
+  "requirements": [
+    {"id": "R1", "text": "Big end 44 mm outside, 30 mm bore, 20 mm thick"},
+    {"id": "R2", "text": "Small end 24 mm outside, 14 mm bore, 20 mm thick"},
+    {"id": "R3", "text": "Bore centres 90 mm apart, axes parallel"},
+    {"id": "R4", "text": "Shank 16 mm wide, 12 mm thick, centred"},
+    {"id": "R5", "text": "Pockets 44 x 8 x 3 mm in both faces, 28 to 72 mm from the big end centre"},
+    {"id": "R6", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "single-solid", "type": "solid", "verifies": ["R1", "R2", "R3", "R4", "R5"], "count": 1},
+    {"id": "overall-size", "type": "size", "verifies": ["R1", "R2", "R3"], "size": [124.0, 44.0, 20.0]},
+    {
+      "id": "bores",
+      "type": "rounds",
+      "verifies": ["R1", "R2", "R3"],
+      "kind": "hole",
+      "features": [
+        {"diameter": 30, "from": [0.0, 0.0, -10.0], "to": [0.0, 0.0, 10.0]},
+        {"diameter": 14, "from": [90.0, 0.0, -10.0], "to": [90.0, 0.0, 10.0]}
+      ]
+    },
+    {
+      "id": "ring-outsides",
+      "type": "rounds",
+      "verifies": ["R1", "R2"],
+      "kind": "boss",
+      "features": [
+        {"diameter": 44, "from": [0.0, 0.0, -10.0], "to": [0.0, 0.0, 10.0]},
+        {"diameter": 24, "from": [90.0, 0.0, -10.0], "to": [90.0, 0.0, 10.0]}
+      ]
+    },
+    {
+      "id": "shank-section",
+      "type": "probes",
+      "verifies": ["R4", "R5"],
+      "lines": [
+        {"origin": [50, 0, 0], "direction": [0, 0, 1], "solid": [[-3.0, 3.0]]},
+        {"origin": [50, 6, 0], "direction": [0, 0, 1], "solid": [[-6.0, 6.0]]},
+        {"origin": [50, 0, 0], "direction": [0, 1, 0], "solid": [[-8.0, 8.0]]},
+        {"origin": [50, 0, 4.5], "direction": [0, 1, 0], "solid": [[-8.0, -4.0], [4.0, 8.0]]},
+        {"origin": [50, 0, -4.5], "direction": [0, 1, 0], "solid": [[-8.0, -4.0], [4.0, 8.0]]},
+        {
+          "origin": [0, 2, 4.5],
+          "direction": [1, 0, 0],
+          "solid": [[-21.9089, -14.8661], [14.8661, 28.0], [72.0, 83.2918], [96.7082, 101.8322]]
+        }
+      ]
+    },
+    {"id": "volume", "type": "volume", "verifies": ["R1", "R2", "R3", "R4", "R5"], "value": 31161.887},
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4", "R5", "R6"],
+      "reference": "reference.step"
+    }
+  ]
+}

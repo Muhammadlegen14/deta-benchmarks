@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: If you use this benchmark suite, please cite it as below.
+title: "DETA Benchmarks: an open benchmark suite for automated CAD generation"
+type: software
+version: 0.1.0
+date-released: 2026-12-04
+license: Apache-2.0
+url: "https://github.com/Muhammadlegen14/deta-benchmarks"
+repository-code: "https://github.com/Muhammadlegen14/deta-benchmarks"
+authors:
+  - given-names: Abdullah
+    family-names: Imran
+    affiliation: DETA Facture
+keywords:
+  - computer-aided design
+  - benchmark
+  - computational geometry
+  - STEP
+  - mechanical engineering

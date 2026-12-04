@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "intermediate-clamp-collar",
+  "title": "One-piece clamping shaft collar",
+  "level": "intermediate",
+  "domain": "power transmission",
+  "tags": ["turned", "slit", "cross-hole", "counterbore"],
+  "prompt": "A one-piece clamping shaft collar: 44 mm outside diameter, 20 mm bore, 14 mm wide, axis along Z. A 2 mm wide slit cuts through one side of the ring only, from the bore to the outside, over the full width. The slit is centred on the +X direction, so it lies between Y = -1 and Y = +1. One clamping screw crosses the slit at right angles, with its axis parallel to Y, 15 mm from the collar axis and at the middle of the width. On the +Y side of the slit the screw hole is 5.5 mm clearance, with a flat-bottomed 9.5 mm counterbore whose flat seat is at Y = 7, that is 7 mm from the plane through the collar axis and the middle of the slit. The counterbore is open from there to the outside of the ring. On the -Y side the hole is 4.2 mm, the tapping drill size, and runs out through the outside of the ring. Do not continue the screw hole anywhere else.",
+  "frame": {
+    "description": "Collar axis along Z, one face at Z = 0, slit towards +X, screw head on the +Y side.",
+    "min": [-22.0, -22.0, 0.0],
+    "max": [21.9773, 22.0, 14.0]
+  },
+  "requirements": [
+    {"id": "R1", "text": "Ring 44 mm outside, 20 mm bore, 14 mm wide"},
+    {"id": "R2", "text": "2 mm slit through one side, centred on +X"},
+    {"id": "R3", "text": "Screw axis parallel to Y, 15 mm from the collar axis, at mid-width"},
+    {"id": "R4", "text": "5.5 mm clearance hole with a 9.5 mm counterbore seated at Y = 7"},
+    {"id": "R5", "text": "4.2 mm hole through the opposite side of the slit"},
+    {"id": "R6", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "single-solid", "type": "solid", "verifies": ["R1", "R2", "R3", "R4", "R5"], "count": 1},
+    {"id": "overall-size", "type": "size", "verifies": ["R1"], "size": [43.9773, 44.0, 14.0]},
+    {
+      "id": "bores",
+      "type": "rounds",
+      "verifies": ["R1", "R3", "R4", "R5"],
+      "kind": "hole",
+      "features": [
+        {"diameter": 20, "from": [0.0, 0.0, 0.0], "to": [0.0, 0.0, 14.0]},
+        {"diameter": 5.5, "from": [15.0, 1.0, 7.0], "to": [15.0, 7.0, 7.0]},
+        {"diameter": 4.2, "from": [15.0, -17.8211, 7.0], "to": [15.0, -1.0, 7.0]},
+        {"diameter": 9.5, "from": [15.0, 7.0, 7.0], "to": [15.0, 19.4663, 7.0]}
+      ]
+    },
+    {
+      "id": "outside",
+      "type": "rounds",
+      "verifies": ["R1"],
+      "kind": "boss",
+      "features": [{"diameter": 44, "from": [0.0, 0.0, 0.0], "to": [0.0, 0.0, 14.0]}]
+    },
+    {
+      "id": "slit-and-seat",
+      "type": "probes",
+      "verifies": ["R2", "R4"],
+      "lines": [
+        {"origin": [12, 0, 2], "direction": [0, 1, 0], "solid": [[-18.4391, -1.0], [1.0, 18.4391]]},
+        {"origin": [11, 0, 7], "direction": [0, 1, 0], "solid": [[-19.0526, -1.0], [1.0, 7.0]]}
+      ]
+    },
+    {"id": "volume", "type": "volume", "verifies": ["R1", "R2", "R3", "R4", "R5"], "value": 15582.435},
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4", "R5", "R6"],
+      "reference": "reference.step"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "advanced-ported-manifold",
+  "title": "Hydraulic manifold with intersecting ports",
+  "level": "advanced",
+  "domain": "fluid power",
+  "tags": ["prismatic", "intersecting-holes", "spotface", "blind-hole"],
+  "prompt": "A hydraulic manifold block, 80 mm long (X), 50 mm deep (Y) and 40 mm high (Z), with one corner at the origin. A main gallery 12 mm in diameter is drilled from the X = 0 face along the centre of the block (Y = 25, Z = 20) to a depth of 70 mm, flat bottomed, and does not break out of the far end. Three 8 mm ports are drilled straight down from the top face at X = 20, 40 and 60, all at Y = 25, each ending on the gallery centreline (Z = 20) so that they open into the gallery. Each top port has a concentric 14 mm spotface, 2 mm deep with a flat floor, at the top face. One 10 mm side port is drilled from the Y = 0 face at X = 30, Z = 20, and also ends on the gallery centreline (Y = 25). The ports end square, without a drill point. Four 6.5 mm mounting holes run vertically right through the block, 7 mm in from the neighbouring side faces at each corner. All internal edges stay sharp.",
+  "frame": {
+    "description": "One corner at the origin, X 0 to 80, Y 0 to 50, Z 0 to 40.",
+    "min": [0.0, 0.0, 0.0],
+    "max": [80.0, 50.0, 40.0]
+  },
+  "requirements": [
+    {"id": "R1", "text": "Block 80 x 50 x 40 mm"},
+    {"id": "R2", "text": "Blind 12 mm gallery at Y = 25, Z = 20, 70 mm deep from X = 0"},
+    {"id": "R3", "text": "Three 8 mm top ports at X = 20, 40, 60, opening into the gallery"},
+    {"id": "R4", "text": "14 mm spotfaces, 2 mm deep, on the top ports"},
+    {"id": "R5", "text": "10 mm side port from Y = 0 at X = 30, Z = 20, opening into the gallery"},
+    {"id": "R6", "text": "Four 6.5 mm through holes, 7 mm from the sides at the corners"},
+    {"id": "R7", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "single-solid", "type": "solid", "verifies": ["R1", "R2", "R3", "R4", "R5", "R6"], "count": 1},
+    {"id": "overall-size", "type": "size", "verifies": ["R1"], "size": [80.0, 50.0, 40.0]},
+    {
+      "id": "drillings",
+      "type": "rounds",
+      "verifies": ["R2", "R3", "R4", "R5", "R6"],
+      "kind": "hole",
+      "features": [
+        {"diameter": 12, "from": [0.0, 25.0, 20.0], "to": [70.0, 25.0, 20.0]},
+        {"diameter": 8, "from": [20.0, 25.0, 24.4721], "to": [20.0, 25.0, 38.0]},
+        {"diameter": 8, "from": [40.0, 25.0, 24.4721], "to": [40.0, 25.0, 38.0]},
+        {"diameter": 8, "from": [60.0, 25.0, 24.4721], "to": [60.0, 25.0, 38.0]},
+        {"diameter": 14, "from": [20.0, 25.0, 38.0], "to": [20.0, 25.0, 40.0]},
+        {"diameter": 14, "from": [40.0, 25.0, 38.0], "to": [40.0, 25.0, 40.0]},
+        {"diameter": 14, "from": [60.0, 25.0, 38.0], "to": [60.0, 25.0, 40.0]},
+        {"diameter": 10, "from": [30.0, 0.0, 20.0], "to": [30.0, 21.6834, 20.0]},
+        {"diameter": 6.5, "from": [7.0, 7.0, 0.0], "to": [7.0, 7.0, 40.0]},
+        {"diameter": 6.5, "from": [7.0, 43.0, 0.0], "to": [7.0, 43.0, 40.0]},
+        {"diameter": 6.5, "from": [73.0, 7.0, 0.0], "to": [73.0, 7.0, 40.0]},
+        {"diameter": 6.5, "from": [73.0, 43.0, 0.0], "to": [73.0, 43.0, 40.0]}
+      ]
+    },
+    {
+      "id": "connected-passages",
+      "type": "probes",
+      "verifies": ["R2", "R3", "R5"],
+      "lines": [
+        {"origin": [20, 25, 0], "direction": [0, 0, 1], "solid": [[0.0, 14.0]]},
+        {"origin": [40, 25, 0], "direction": [0, 0, 1], "solid": [[0.0, 14.0]]},
+        {"origin": [60, 25, 0], "direction": [0, 0, 1], "solid": [[0.0, 14.0]]},
+        {"origin": [30, 0, 20], "direction": [0, 1, 0], "solid": [[31.0, 50.0]]},
+        {"origin": [0, 25, 20], "direction": [1, 0, 0], "solid": [[70.0, 80.0]]}
+      ]
+    },
+    {"id": "volume", "type": "volume", "verifies": ["R1", "R2", "R3", "R4", "R5", "R6"], "value": 142449.295},
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+      "reference": "reference.step"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "easy-spacer-bushing",
+  "title": "Plain spacer bushing",
+  "level": "easy",
+  "domain": "fasteners and spacers",
+  "tags": ["turned", "through-hole"],
+  "prompt": "A plain round spacer for an M10 bolt: 20 mm outside diameter, 10.5 mm bore straight through, 15 mm long. No chamfers.",
+  "frame": {
+    "description": "Axis along Z, one end face at Z = 0.",
+    "min": [-10.0, -10.0, 0.0],
+    "max": [10.0, 10.0, 15.0]
+  },
+  "requirements": [
+    {"id": "R1", "text": "Outside diameter 20 mm"},
+    {"id": "R2", "text": "Through bore 10.5 mm"},
+    {"id": "R3", "text": "Length 15 mm"},
+    {"id": "R4", "text": "No chamfers"},
+    {"id": "R5", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "single-solid", "type": "solid", "verifies": ["R1", "R2", "R3", "R4"], "count": 1},
+    {"id": "overall-size", "type": "size", "verifies": ["R1", "R3"], "size": [20.0, 20.0, 15.0]},
+    {
+      "id": "bore",
+      "type": "rounds",
+      "verifies": ["R2"],
+      "kind": "hole",
+      "features": [{"diameter": 10.5, "from": [0.0, 0.0, 0.0], "to": [0.0, 0.0, 15.0]}]
+    },
+    {
+      "id": "outside",
+      "type": "rounds",
+      "verifies": ["R1", "R4"],
+      "kind": "boss",
+      "features": [{"diameter": 20, "from": [0.0, 0.0, 0.0], "to": [0.0, 0.0, 15.0]}]
+    },
+    {"id": "volume", "type": "volume", "verifies": ["R1", "R2", "R3", "R4"], "value": 3413.537},
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4", "R5"],
+      "reference": "reference.step"
+    }
+  ]
+}

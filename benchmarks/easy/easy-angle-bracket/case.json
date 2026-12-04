@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "easy-angle-bracket",
+  "title": "Handed angle bracket",
+  "level": "easy",
+  "domain": "structural",
+  "tags": ["prismatic", "handed", "hole-pattern"],
+  "prompt": "An L-shaped angle bracket from 5 mm thick material, 40 mm wide, with sharp corners inside and out. The horizontal foot is 50 mm long and the upright is 60 mm tall, both measured over the outside of the corner. Set it down with the foot pointing along +X, the upright rising along +Z at the X = 0 end, and the width running along Y from 0 to 40. The foot has two 6.6 mm through holes, both 35 mm from the back face of the upright (X = 0), at Y = 10 and Y = 30. The upright has one 9 mm through hole, 45 mm above the underside of the foot, at Y = 12. The bracket is handed, so do not mirror it.",
+  "frame": {
+    "description": "Outside corner at the origin, foot along +X, upright along +Z, width along +Y.",
+    "min": [0.0, 0.0, 0.0],
+    "max": [50.0, 40.0, 60.0]
+  },
+  "requirements": [
+    {"id": "R1", "text": "L section: 50 mm foot, 60 mm upright, 5 mm thick, 40 mm wide, sharp corners"},
+    {"id": "R2", "text": "Two 6.6 mm through holes in the foot at X = 35, Y = 10 and 30"},
+    {"id": "R3", "text": "One 9 mm through hole in the upright at Y = 12, Z = 45, on the specified hand"},
+    {"id": "R4", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "single-solid", "type": "solid", "verifies": ["R1", "R2", "R3"], "count": 1},
+    {"id": "overall-size", "type": "size", "verifies": ["R1"], "size": [50.0, 40.0, 60.0]},
+    {
+      "id": "holes",
+      "type": "rounds",
+      "verifies": ["R2", "R3"],
+      "kind": "hole",
+      "features": [
+        {"diameter": 6.6, "from": [35.0, 10.0, 0.0], "to": [35.0, 10.0, 5.0]},
+        {"diameter": 6.6, "from": [35.0, 30.0, 0.0], "to": [35.0, 30.0, 5.0]},
+        {"diameter": 9, "from": [0.0, 12.0, 45.0], "to": [5.0, 12.0, 45.0]}
+      ]
+    },
+    {
+      "id": "thickness",
+      "type": "probes",
+      "verifies": ["R1"],
+      "lines": [
+        {"origin": [20, 20, 0], "direction": [0, 0, 1], "solid": [[0.0, 5.0]]},
+        {"origin": [0, 20, 30], "direction": [1, 0, 0], "solid": [[0.0, 5.0]]}
+      ]
+    },
+    {"id": "volume", "type": "volume", "verifies": ["R1", "R2", "R3"], "value": 20339.794},
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4"],
+      "reference": "reference.step"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "easy-inch-washer",
+  "title": "Washer dimensioned in inches",
+  "level": "easy",
+  "domain": "fasteners and spacers",
+  "tags": ["turned", "inch-units"],
+  "prompt": "Flat washer, all dimensions in inches: 1.000 outside diameter, 0.406 inside diameter, 0.063 thick. No chamfers or burr radius. Make sure the STEP file opens at the true size.",
+  "frame": {
+    "description": "Axis along Z, one face at Z = 0. Values are converted at 25.4 mm per inch.",
+    "min": [-12.7, -12.7, 0.0],
+    "max": [12.7, 12.7, 1.6002]
+  },
+  "requirements": [
+    {"id": "R1", "text": "Outside diameter 1.000 in (25.4 mm)"},
+    {"id": "R2", "text": "Inside diameter 0.406 in (10.3124 mm)"},
+    {"id": "R3", "text": "Thickness 0.063 in (1.6002 mm)"},
+    {"id": "R4", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "single-solid", "type": "solid", "verifies": ["R1", "R2", "R3"], "count": 1},
+    {"id": "overall-size", "type": "size", "verifies": ["R1", "R3"], "size": [25.4, 25.4, 1.6002]},
+    {
+      "id": "bore",
+      "type": "rounds",
+      "verifies": ["R2"],
+      "kind": "hole",
+      "features": [{"diameter": 10.3124, "from": [0.0, 0.0, 0.0], "to": [0.0, 0.0, 1.6002]}]
+    },
+    {"id": "volume", "type": "volume", "verifies": ["R1", "R2", "R3"], "value": 677.179},
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4"],
+      "reference": "reference.step"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "intermediate-pillow-block",
+  "title": "Bearing pillow block",
+  "level": "intermediate",
+  "domain": "power transmission",
+  "tags": ["prismatic", "bearing-seat", "stepped-bore"],
+  "prompt": "A one-piece pillow block for a ball bearing. The base is 100 mm long, 30 mm deep and 12 mm thick. Centred on the base is an upright housing, 50 mm wide and the same 30 mm deep, with a fully rounded top (25 mm radius) concentric with the shaft axis. The shaft axis is 40 mm above the underside of the base and runs front to back. From the front face, a bearing seat 32 mm in diameter is bored 9 mm deep. Behind it a 26 mm bore continues through to the back face, leaving a shoulder. Two 9 mm mounting holes go vertically through the base, 76 mm apart, centred on the base in both directions. No fillets.",
+  "frame": {
+    "description": "Underside at Z = 0, length centred on X, front face at Y = 0, shaft axis along Y at Z = 40.",
+    "min": [-50.0, 0.0, 0.0],
+    "max": [50.0, 30.0, 65.0]
+  },
+  "requirements": [
+    {"id": "R1", "text": "Base 100 x 30 x 12 mm"},
+    {"id": "R2", "text": "Housing 50 mm wide with a 25 mm radius top concentric with the shaft axis"},
+    {"id": "R3", "text": "Shaft axis 40 mm above the underside"},
+    {"id": "R4", "text": "Bearing seat 32 mm diameter, 9 mm deep from the front, then 26 mm through"},
+    {"id": "R5", "text": "Two 9 mm mounting holes, 76 mm apart, centred"},
+    {"id": "R6", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "single-solid", "type": "solid", "verifies": ["R1", "R2", "R3", "R4", "R5"], "count": 1},
+    {"id": "overall-size", "type": "size", "verifies": ["R1", "R2", "R3"], "size": [100.0, 30.0, 65.0]},
+    {
+      "id": "bores",
+      "type": "rounds",
+      "verifies": ["R3", "R4", "R5"],
+      "kind": "hole",
+      "features": [
+        {"diameter": 32, "from": [0.0, 0.0, 40.0], "to": [0.0, 9.0, 40.0]},
+        {"diameter": 26, "from": [0.0, 9.0, 40.0], "to": [0.0, 30.0, 40.0]},
+        {"diameter": 9, "from": [-38.0, 15.0, 0.0], "to": [-38.0, 15.0, 12.0]},
+        {"diameter": 9, "from": [38.0, 15.0, 0.0], "to": [38.0, 15.0, 12.0]}
+      ]
+    },
+    {
+      "id": "rounded-top",
+      "type": "rounds",
+      "verifies": ["R2", "R3"],
+      "kind": "boss",
+      "features": [{"diameter": 50, "from": [0.0, 0.0, 40.0], "to": [0.0, 30.0, 40.0], "coverage": [0.45, 0.55]}]
+    },
+    {
+      "id": "base-and-sides",
+      "type": "probes",
+      "verifies": ["R1", "R2"],
+      "lines": [
+        {"origin": [46, 5, 0], "direction": [0, 0, 1], "solid": [[0.0, 12.0]]},
+        {"origin": [0, 5, 20], "direction": [1, 0, 0], "solid": [[-25.0, 25.0]]}
+      ]
+    },
+    {"id": "volume", "type": "volume", "verifies": ["R1", "R2", "R3", "R4", "R5"], "value": 87537.875},
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4", "R5", "R6"],
+      "reference": "reference.step"
+    }
+  ]
+}

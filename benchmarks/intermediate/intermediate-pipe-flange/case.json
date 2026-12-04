@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "intermediate-pipe-flange",
+  "title": "Raised-face pipe flange",
+  "level": "intermediate",
+  "domain": "piping and pressure",
+  "tags": ["turned", "bolt-circle", "raised-face"],
+  "prompt": "A round pipe flange. The main disc is 120 mm in diameter and 14 mm thick. One side carries a raised sealing face, 78 mm in diameter and standing 2 mm proud of the disc, so the flange is 16 mm thick in total. A 40 mm bore runs right through the centre. Eight 11 mm bolt holes run through the disc, equally spaced on a 98 mm pitch circle. Clock the pattern so that one bolt hole sits exactly on the +X axis, with the flange axis along Z. All edges sharp.",
+  "frame": {
+    "description": "Axis along Z, back face at Z = 0, raised face at Z = 16, one bolt hole on +X.",
+    "min": [-60.0, -60.0, 0.0],
+    "max": [60.0, 60.0, 16.0]
+  },
+  "requirements": [
+    {"id": "R1", "text": "Disc 120 mm diameter, 14 mm thick"},
+    {"id": "R2", "text": "Raised face 78 mm diameter, 2 mm high"},
+    {"id": "R3", "text": "40 mm bore through the full thickness"},
+    {
+      "id": "R4",
+      "text": "Eight 11 mm through holes, equally spaced on a 98 mm pitch circle, one on the +X axis"
+    },
+    {"id": "R5", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "single-solid", "type": "solid", "verifies": ["R1", "R2", "R3", "R4"], "count": 1},
+    {"id": "overall-size", "type": "size", "verifies": ["R1", "R2"], "size": [120.0, 120.0, 16.0]},
+    {
+      "id": "holes",
+      "type": "rounds",
+      "verifies": ["R3", "R4"],
+      "kind": "hole",
+      "features": [
+        {"diameter": 40, "from": [0.0, 0.0, 0.0], "to": [0.0, 0.0, 16.0]},
+        {"diameter": 11, "from": [49.0, 0.0, 0.0], "to": [49.0, 0.0, 14.0]},
+        {"diameter": 11, "from": [34.6482, 34.6482, 0.0], "to": [34.6482, 34.6482, 14.0]},
+        {"diameter": 11, "from": [0.0, 49.0, 0.0], "to": [0.0, 49.0, 14.0]},
+        {"diameter": 11, "from": [-34.6482, 34.6482, 0.0], "to": [-34.6482, 34.6482, 14.0]},
+        {"diameter": 11, "from": [-49.0, 0.0, 0.0], "to": [-49.0, 0.0, 14.0]},
+        {"diameter": 11, "from": [-34.6482, -34.6482, 0.0], "to": [-34.6482, -34.6482, 14.0]},
+        {"diameter": 11, "from": [0.0, -49.0, 0.0], "to": [0.0, -49.0, 14.0]},
+        {"diameter": 11, "from": [34.6482, -34.6482, 0.0], "to": [34.6482, -34.6482, 14.0]}
+      ]
+    },
+    {
+      "id": "disc-and-face",
+      "type": "rounds",
+      "verifies": ["R1", "R2"],
+      "kind": "boss",
+      "features": [
+        {"diameter": 120, "from": [0.0, 0.0, 0.0], "to": [0.0, 0.0, 14.0]},
+        {"diameter": 78, "from": [0.0, 0.0, 14.0], "to": [0.0, 0.0, 16.0]}
+      ]
+    },
+    {"id": "volume", "type": "volume", "verifies": ["R1", "R2", "R3", "R4"], "value": 137143.086},
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4", "R5"],
+      "reference": "reference.step"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "easy-four-hole-plate",
+  "title": "Flat mounting plate with four holes",
+  "level": "easy",
+  "domain": "structural",
+  "tags": ["prismatic", "hole-pattern"],
+  "prompt": "A flat rectangular plate, 80 mm x 50 mm and 6 mm thick, with four 5.5 mm clearance holes drilled straight through, one in each corner. Each hole centre is 8 mm in from both neighbouring edges. Leave the corners and edges sharp.",
+  "frame": {
+    "description": "One corner at the origin, 80 mm along X, 50 mm along Y, thickness along Z.",
+    "min": [0.0, 0.0, 0.0],
+    "max": [80.0, 50.0, 6.0]
+  },
+  "requirements": [
+    {"id": "R1", "text": "Plate 80 x 50 x 6 mm with sharp edges"},
+    {"id": "R2", "text": "Four 5.5 mm through holes"},
+    {"id": "R3", "text": "Hole centres 8 mm from both neighbouring edges"},
+    {"id": "R4", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "single-solid", "type": "solid", "verifies": ["R1", "R2", "R3"], "count": 1},
+    {"id": "overall-size", "type": "size", "verifies": ["R1"], "size": [80.0, 50.0, 6.0]},
+    {
+      "id": "holes",
+      "type": "rounds",
+      "verifies": ["R2", "R3"],
+      "kind": "hole",
+      "features": [
+        {"diameter": 5.5, "from": [8.0, 8.0, 0.0], "to": [8.0, 8.0, 6.0]},
+        {"diameter": 5.5, "from": [8.0, 42.0, 0.0], "to": [8.0, 42.0, 6.0]},
+        {"diameter": 5.5, "from": [72.0, 8.0, 0.0], "to": [72.0, 8.0, 6.0]},
+        {"diameter": 5.5, "from": [72.0, 42.0, 0.0], "to": [72.0, 42.0, 6.0]}
+      ]
+    },
+    {"id": "volume", "type": "volume", "verifies": ["R1", "R2", "R3"], "value": 23429.801},
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4"],
+      "reference": "reference.step"
+    }
+  ]
+}

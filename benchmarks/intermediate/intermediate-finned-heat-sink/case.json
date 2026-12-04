@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "id": "intermediate-finned-heat-sink",
+  "title": "Plate-fin heat sink",
+  "level": "intermediate",
+  "domain": "thermal",
+  "tags": ["prismatic", "linear-pattern", "thin-wall", "blind-hole"],
+  "prompt": "A plate-fin heat sink. The base plate is 70 mm x 60 mm and 5 mm thick. Twelve straight fins stand on the base and run the full 60 mm length. Each fin is 1.5 mm thick and 20 mm tall, so the part is 25 mm high overall. The first and last fins are flush with the two 60 mm edges of the base and the gaps between fins are all equal. Two blind mounting holes are drilled up into the underside of the base, 2.5 mm diameter and 4 mm deep with flat bottoms, on the centre of the 60 mm length, one 15 mm in from each 60 mm edge.",
+  "frame": {
+    "description": "70 mm along X, fins running along Y, underside at Z = 0.",
+    "min": [0.0, 0.0, 0.0],
+    "max": [70.0, 60.0, 25.0]
+  },
+  "requirements": [
+    {"id": "R1", "text": "Base 70 x 60 x 5 mm"},
+    {"id": "R2", "text": "Twelve fins, 1.5 mm thick, 20 mm above the base, full length"},
+    {"id": "R3", "text": "Outer fins flush with the base, equal gaps"},
+    {
+      "id": "R4",
+      "text": "Two blind holes 2.5 mm diameter, 4 mm deep in the underside, 15 mm from the 60 mm edges on the centre of the length"
+    },
+    {"id": "R5", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "single-solid", "type": "solid", "verifies": ["R1", "R2", "R3", "R4"], "count": 1},
+    {"id": "overall-size", "type": "size", "verifies": ["R1", "R2"], "size": [70.0, 60.0, 25.0]},
+    {
+      "id": "holes",
+      "type": "rounds",
+      "verifies": ["R4"],
+      "kind": "hole",
+      "features": [
+        {"diameter": 2.5, "from": [15.0, 30.0, 0.0], "to": [15.0, 30.0, 4.0]},
+        {"diameter": 2.5, "from": [55.0, 30.0, 0.0], "to": [55.0, 30.0, 4.0]}
+      ]
+    },
+    {
+      "id": "fin-spacing",
+      "type": "probes",
+      "verifies": ["R2", "R3"],
+      "lines": [
+        {
+          "origin": [0, 2, 15],
+          "direction": [1, 0, 0],
+          "solid": [
+            [0.0, 1.5],
+            [6.2273, 7.7273],
+            [12.4545, 13.9545],
+            [18.6818, 20.1818],
+            [24.9091, 26.4091],
+            [31.1364, 32.6364],
+            [37.3636, 38.8636],
+            [43.5909, 45.0909],
+            [49.8182, 51.3182],
+            [56.0455, 57.5455],
+            [62.2727, 63.7727],
+            [68.5, 70.0]
+          ]
+        },
+        {
+          "origin": [0, 58, 15],
+          "direction": [1, 0, 0],
+          "solid": [
+            [0.0, 1.5],
+            [6.2273, 7.7273],
+            [12.4545, 13.9545],
+            [18.6818, 20.1818],
+            [24.9091, 26.4091],
+            [31.1364, 32.6364],
+            [37.3636, 38.8636],
+            [43.5909, 45.0909],
+            [49.8182, 51.3182],
+            [56.0455, 57.5455],
+            [62.2727, 63.7727],
+            [68.5, 70.0]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "base-thickness",
+      "type": "probes",
+      "verifies": ["R1", "R2"],
+      "lines": [
+        {"origin": [3.8636363636363638, 20, 0], "direction": [0, 0, 1], "solid": [[0.0, 5.0]]},
+        {"origin": [0.75, 20, 0], "direction": [0, 0, 1], "solid": [[0.0, 25.0]]}
+      ]
+    },
+    {"id": "volume", "type": "volume", "verifies": ["R1", "R2", "R3", "R4"], "value": 42560.73},
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4", "R5"],
+      "reference": "reference.step"
+    }
+  ]
+}

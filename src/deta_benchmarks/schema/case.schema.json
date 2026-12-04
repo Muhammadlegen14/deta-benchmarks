@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DETA Benchmarks case",
+  "description": "One CAD generation task with the properties a correct result must have. Lengths are millimetres.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "title", "level", "domain", "tags", "prompt", "frame", "requirements", "checks"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "string", "pattern": "^(easy|intermediate|advanced)-[a-z0-9]+(-[a-z0-9]+)*$"},
+    "title": {"type": "string", "minLength": 3},
+    "level": {"enum": ["easy", "intermediate", "advanced"]},
+    "domain": {"type": "string", "description": "Mechanical application, for example 'power transmission'."},
+    "tags": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+    "prompt": {"type": "string", "minLength": 40, "description": "The natural-language task. It must determine every checked value."},
+    "frame": {
+      "type": "object",
+      "description": "Coordinate frame used by the checks, with the bounding box of a correct part in it.",
+      "additionalProperties": false,
+      "required": ["description", "min", "max"],
+      "properties": {
+        "description": {"type": "string"},
+        "min": {"$ref": "#/$defs/vector"},
+        "max": {"$ref": "#/$defs/vector"}
+      }
+    },
+    "tolerances": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "length_mm": {"$ref": "#/$defs/tolerance"},
+        "position_mm": {"$ref": "#/$defs/tolerance"},
+        "surface_mm": {"$ref": "#/$defs/tolerance"},
+        "relative": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.05}
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "text"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^R[0-9]+$"},
+          "text": {"type": "string", "minLength": 5}
+        }
+      }
+    },
+    "checks": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/check"}}
+  },
+  "$defs": {
+    "vector": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "positive": {"type": "number", "exclusiveMinimum": 0},
+    "tolerance": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+    "positiveVector": {"type": "array", "items": {"$ref": "#/$defs/positive"}, "minItems": 3, "maxItems": 3},
+    "base": {
+      "type": "object",
+      "required": ["id", "type", "verifies"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+        "verifies": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true}
+      }
+    },
+    "round": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to"],
+      "properties": {
+        "diameter": {"$ref": "#/$defs/positive", "description": "Cylinder diameter."},
+        "diameter_from": {"$ref": "#/$defs/positive", "description": "Cone diameter at 'from'."},
+        "diameter_to": {"$ref": "#/$defs/positive", "description": "Cone diameter at 'to'."},
+        "from": {"$ref": "#/$defs/vector", "description": "Axis point at one end of the feature."},
+        "to": {"$ref": "#/$defs/vector", "description": "Axis point at the other end."},
+        "open_ended": {"type": "boolean", "description": "Compare the axis and diameter only, not the ends."},
+        "coverage": {
+          "type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}, "minItems": 2, "maxItems": 2,
+          "description": "Accepted fraction of a full turn. Default 0.9 to 1."
+        }
+      },
+      "oneOf": [
+        {"required": ["diameter"]},
+        {"required": ["diameter_from", "diameter_to"], "not": {"required": ["diameter"]}}
+      ]
+    },
+    "check": {
+      "allOf": [{"$ref": "#/$defs/base"}],
+      "unevaluatedProperties": false,
+      "oneOf": [
+        {"properties": {"type": {"const": "solid"}, "count": {"type": "integer", "minimum": 1}}, "required": ["count"]},
+        {"properties": {"type": {"const": "size"}, "size": {"$ref": "#/$defs/positiveVector"}, "tolerance": {"$ref": "#/$defs/tolerance"}}, "required": ["size"]},
+        {
+          "properties": {
+            "type": {"const": "volume"},
+            "value": {"$ref": "#/$defs/positive"},
+            "bodies": {"type": "array", "items": {"$ref": "#/$defs/positive"}, "minItems": 2, "description": "Volume of each body, largest first."},
+            "relative_tolerance": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.05}
+          },
+          "oneOf": [{"required": ["value"]}, {"required": ["bodies"]}]
+        },
+        {
+          "properties": {
+            "type": {"const": "rounds"},
+            "kind": {"enum": ["hole", "boss"]},
+            "features": {"type": "array", "items": {"$ref": "#/$defs/round"}},
+            "exclusive": {"type": "boolean", "description": "Fail on additional full round features of this kind. Default true."},
+            "tolerance": {"$ref": "#/$defs/tolerance"},
+            "position_tolerance": {"$ref": "#/$defs/tolerance"}
+          },
+          "required": ["kind", "features"]
+        },
+        {
+          "properties": {
+            "type": {"const": "probes"},
+            "tolerance": {"$ref": "#/$defs/tolerance"},
+            "lines": {
+              "type": "array", "minItems": 1,
+              "items": {
+                "type": "object", "additionalProperties": false, "required": ["origin", "direction", "solid"],
+                "properties": {
+                  "origin": {"$ref": "#/$defs/vector"},
+                  "direction": {"$ref": "#/$defs/vector"},
+                  "solid": {
+                    "type": "array",
+                    "description": "Intervals of material along the whole line, as distances from the origin.",
+                    "items": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}
+                  }
+                }
+              }
+            }
+          },
+          "required": ["lines"]
+        },
+        {
+          "properties": {
+            "type": {"const": "section"},
+            "origin": {"$ref": "#/$defs/vector"},
+            "normal": {"$ref": "#/$defs/vector"},
+            "area": {"$ref": "#/$defs/positive"},
+            "relative_tolerance": {"type": "number", "exclusiveMinimum": 0, "maximum": 0.05}
+          },
+          "required": ["origin", "normal", "area"]
+        },
+        {"properties": {"type": {"const": "gap"}, "distance": {"$ref": "#/$defs/positive"}, "tolerance": {"$ref": "#/$defs/tolerance"}}, "required": ["distance"]},
+        {"properties": {"type": {"const": "surface"}, "reference": {"const": "reference.step"}, "tolerance": {"$ref": "#/$defs/tolerance"}}, "required": ["reference"]}
+      ]
+    }
+  }
+}

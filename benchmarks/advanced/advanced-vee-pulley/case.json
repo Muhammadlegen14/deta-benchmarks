@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "advanced-vee-pulley",
+  "title": "Vee-belt pulley with web and keyed hub",
+  "level": "advanced",
+  "domain": "power transmission",
+  "tags": ["turned", "vee-groove", "web", "keyway", "circular-pattern"],
+  "prompt": "A single-groove vee-belt pulley with its axis along Z. The rim is 80 mm in outside diameter and 20 mm wide, with its inside turned to 52 mm diameter. The belt groove is centred on the rim, 13 mm wide at the outside diameter, 11 mm deep measured radially, with a 38 degree included angle and a flat bottom. A flat web, 6 mm thick and centred on the rim width, joins the rim to a hub of 30 mm diameter and 28 mm length, also centred, so the hub stands 4 mm beyond the rim on each side. The bore is 14 mm through the full hub length. A keyway 5 mm wide runs the full length of the bore, towards +X, with its flat top 9.3 mm from the bore centreline, which makes 16.3 mm from the opposite side of the bore. Four 8 mm lightening holes go through the web on a 41 mm pitch circle, equally spaced, with one in line with the keyway on +X. No fillets or chamfers.",
+  "frame": {
+    "description": "Axis along Z, mid-plane of the pulley at Z = 0, keyway towards +X.",
+    "min": [-40.0, -40.0, -14.0],
+    "max": [40.0, 40.0, 14.0]
+  },
+  "requirements": [
+    {"id": "R1", "text": "Rim 80 mm outside, 52 mm inside, 20 mm wide"},
+    {"id": "R2", "text": "Central vee groove 13 mm wide at the top, 11 mm deep, 38 degrees included"},
+    {"id": "R3", "text": "Central web 6 mm thick"},
+    {"id": "R4", "text": "Hub 30 mm diameter, 28 mm long, centred"},
+    {"id": "R5", "text": "14 mm bore with a 5 mm keyway towards +X, top 9.3 mm from the centreline"},
+    {"id": "R6", "text": "Four 8 mm holes in the web on a 41 mm pitch circle, one on +X"},
+    {"id": "R7", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "single-solid", "type": "solid", "verifies": ["R1", "R2", "R3", "R4", "R5", "R6"], "count": 1},
+    {"id": "overall-size", "type": "size", "verifies": ["R1", "R4"], "size": [80.0, 80.0, 28.0]},
+    {
+      "id": "bores",
+      "type": "rounds",
+      "verifies": ["R1", "R3", "R4", "R5", "R6"],
+      "kind": "hole",
+      "features": [
+        {"diameter": 14, "from": [0.0, 0.0, -14.0], "to": [0.0, 0.0, 14.0], "coverage": [0.8, 0.95]},
+        {"diameter": 52, "from": [0.0, 0.0, 3.0], "to": [0.0, 0.0, 10.0]},
+        {"diameter": 52, "from": [0.0, 0.0, -10.0], "to": [0.0, 0.0, -3.0]},
+        {"diameter": 8, "from": [20.5, 0.0, -3.0], "to": [20.5, 0.0, 3.0]},
+        {"diameter": 8, "from": [0.0, 20.5, -3.0], "to": [0.0, 20.5, 3.0]},
+        {"diameter": 8, "from": [-20.5, 0.0, -3.0], "to": [-20.5, 0.0, 3.0]},
+        {"diameter": 8, "from": [0.0, -20.5, -3.0], "to": [0.0, -20.5, 3.0]}
+      ]
+    },
+    {
+      "id": "rim-groove-hub",
+      "type": "rounds",
+      "verifies": ["R1", "R2", "R3", "R4"],
+      "kind": "boss",
+      "features": [
+        {"diameter": 80, "from": [0.0, 0.0, 6.5], "to": [0.0, 0.0, 10.0]},
+        {"diameter": 80, "from": [0.0, 0.0, -10.0], "to": [0.0, 0.0, -6.5]},
+        {"diameter": 58, "from": [0.0, 0.0, -2.7124], "to": [0.0, 0.0, 2.7124]},
+        {"diameter_from": 58, "diameter_to": 80, "from": [0.0, 0.0, 2.7124], "to": [0.0, 0.0, 6.5]},
+        {"diameter_from": 58, "diameter_to": 80, "from": [0.0, 0.0, -2.7124], "to": [0.0, 0.0, -6.5]},
+        {"diameter": 30, "from": [0.0, 0.0, 3.0], "to": [0.0, 0.0, 14.0]},
+        {"diameter": 30, "from": [0.0, 0.0, -14.0], "to": [0.0, 0.0, -3.0]}
+      ]
+    },
+    {
+      "id": "keyway",
+      "type": "probes",
+      "verifies": ["R5"],
+      "lines": [
+        {"origin": [0, 0, 12], "direction": [1, 0, 0], "solid": [[-15.0, -7.0], [9.3, 15.0]]},
+        {"origin": [8, 0, 12], "direction": [0, 1, 0], "solid": [[-12.6886, -2.5], [2.5, 12.6886]]}
+      ]
+    },
+    {"id": "volume", "type": "volume", "verifies": ["R1", "R2", "R3", "R4", "R5", "R6"], "value": 58043.325},
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+      "reference": "reference.step"
+    }
+  ]
+}

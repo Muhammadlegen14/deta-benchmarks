@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "easy-slotted-strap",
+  "title": "Slotted adjustment strap",
+  "level": "easy",
+  "domain": "structural",
+  "tags": ["prismatic", "slot", "rounded-ends"],
+  "prompt": "A flat adjustment strap, 4 mm thick, 20 mm wide and 100 mm long overall, with fully rounded ends (10 mm end radius). In the middle there is a lengthwise through slot, 8 mm wide and 40 mm long overall including its rounded ends. There is a 6.5 mm through hole on the centre of each end radius.",
+  "frame": {
+    "description": "Centred on X and Y, length along X, one face at Z = 0.",
+    "min": [-50.0, -10.0, 0.0],
+    "max": [50.0, 10.0, 4.0]
+  },
+  "requirements": [
+    {"id": "R1", "text": "Strap 100 x 20 x 4 mm overall"},
+    {"id": "R2", "text": "Fully rounded ends, 10 mm radius"},
+    {"id": "R3", "text": "Central through slot, 8 mm wide, 40 mm overall, rounded ends"},
+    {"id": "R4", "text": "6.5 mm through holes at the centres of the end radii"},
+    {"id": "R5", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "single-solid", "type": "solid", "verifies": ["R1", "R2", "R3", "R4"], "count": 1},
+    {"id": "overall-size", "type": "size", "verifies": ["R1"], "size": [100.0, 20.0, 4.0]},
+    {
+      "id": "holes-and-slot-ends",
+      "type": "rounds",
+      "verifies": ["R3", "R4"],
+      "kind": "hole",
+      "features": [
+        {"diameter": 6.5, "from": [-40.0, 0.0, 0.0], "to": [-40.0, 0.0, 4.0]},
+        {"diameter": 6.5, "from": [40.0, 0.0, 0.0], "to": [40.0, 0.0, 4.0]},
+        {"diameter": 8, "from": [-16.0, 0.0, 0.0], "to": [-16.0, 0.0, 4.0], "coverage": [0.45, 0.55]},
+        {"diameter": 8, "from": [16.0, 0.0, 0.0], "to": [16.0, 0.0, 4.0], "coverage": [0.45, 0.55]}
+      ]
+    },
+    {
+      "id": "rounded-ends",
+      "type": "rounds",
+      "verifies": ["R2"],
+      "kind": "boss",
+      "features": [
+        {"diameter": 20, "from": [-40.0, 0.0, 0.0], "to": [-40.0, 0.0, 4.0], "coverage": [0.45, 0.55]},
+        {"diameter": 20, "from": [40.0, 0.0, 0.0], "to": [40.0, 0.0, 4.0], "coverage": [0.45, 0.55]}
+      ]
+    },
+    {
+      "id": "slot-width",
+      "type": "probes",
+      "verifies": ["R3"],
+      "lines": [
+        {"origin": [5, 0, 2], "direction": [0, 1, 0], "solid": [[-10.0, -4.0], [4.0, 10.0]]},
+        {
+          "origin": [0, 0, 2],
+          "direction": [1, 0, 0],
+          "solid": [[-50.0, -43.25], [-36.75, -20.0], [20.0, 36.75], [43.25, 50.0]]
+        }
+      ]
+    },
+    {"id": "volume", "type": "volume", "verifies": ["R1", "R2", "R3", "R4"], "value": 6166.111},
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4", "R5"],
+      "reference": "reference.step"
+    }
+  ]
+}

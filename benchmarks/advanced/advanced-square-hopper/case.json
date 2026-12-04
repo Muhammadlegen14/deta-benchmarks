@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "advanced-square-hopper",
+  "title": "Square feed hopper with flange",
+  "level": "advanced",
+  "domain": "material handling",
+  "tags": ["loft", "thin-wall", "hollow", "taper"],
+  "prompt": "A square feed hopper, open at the top and bottom, standing on its outlet with the centreline along Z. From the bottom up: a straight square outlet spout, 40 mm x 40 mm outside and 20 mm tall; then four flat sloping sides that widen evenly to 120 mm x 120 mm outside over the next 80 mm of height; then a straight square collar, 120 mm x 120 mm outside and 10 mm tall. The hopper is 110 mm tall overall. The wall is 2 mm thick measured horizontally at every height, so the inside is 36 mm square at the spout and 116 mm square at the collar. Around the outside of the collar there is a flat square flange, 150 mm x 150 mm outside and 4 mm thick, with its top face level with the top of the collar. It does not cover the opening. The flange has four 7 mm through holes, one near each corner, centred 67 mm from the centreline in both X and Y. Corners are sharp.",
+  "frame": {
+    "description": "Centreline along Z, outlet at Z = 0, sides parallel to X and Y.",
+    "min": [-75.0, -75.0, 0.0],
+    "max": [75.0, 75.0, 110.0]
+  },
+  "requirements": [
+    {"id": "R1", "text": "Spout 40 mm square outside, 20 mm tall"},
+    {"id": "R2", "text": "Flat sides widening evenly from 40 mm to 120 mm over 80 mm"},
+    {"id": "R3", "text": "Collar 120 mm square outside, 10 mm tall"},
+    {"id": "R4", "text": "Wall 2 mm thick measured horizontally, open at both ends"},
+    {"id": "R5", "text": "Flange 150 mm square, 4 mm thick, level with the top"},
+    {"id": "R6", "text": "Four 7 mm holes at 67 mm from the centreline in X and Y"},
+    {"id": "R7", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "single-solid", "type": "solid", "verifies": ["R1", "R2", "R3", "R4", "R5", "R6"], "count": 1},
+    {"id": "overall-size", "type": "size", "verifies": ["R5"], "size": [150.0, 150.0, 110.0]},
+    {
+      "id": "flange-holes",
+      "type": "rounds",
+      "verifies": ["R6"],
+      "kind": "hole",
+      "features": [
+        {"diameter": 7, "from": [-67.0, -67.0, 106.0], "to": [-67.0, -67.0, 110.0]},
+        {"diameter": 7, "from": [-67.0, 67.0, 106.0], "to": [-67.0, 67.0, 110.0]},
+        {"diameter": 7, "from": [67.0, -67.0, 106.0], "to": [67.0, -67.0, 110.0]},
+        {"diameter": 7, "from": [67.0, 67.0, 106.0], "to": [67.0, 67.0, 110.0]}
+      ]
+    },
+    {
+      "id": "wall-section",
+      "type": "section",
+      "verifies": ["R2", "R4"],
+      "origin": [0, 0, 60],
+      "normal": [0, 0, 1],
+      "area": 624
+    },
+    {
+      "id": "walls",
+      "type": "probes",
+      "verifies": ["R1", "R2", "R3", "R4", "R5"],
+      "lines": [
+        {"origin": [0, 3, 10], "direction": [1, 0, 0], "solid": [[-20.0, -18.0], [18.0, 20.0]]},
+        {"origin": [0, 3, 60], "direction": [1, 0, 0], "solid": [[-40.0, -38.0], [38.0, 40.0]]},
+        {"origin": [3, 0, 40], "direction": [0, 1, 0], "solid": [[-30.0, -28.0], [28.0, 30.0]]},
+        {"origin": [0, 3, 103], "direction": [1, 0, 0], "solid": [[-60.0, -58.0], [58.0, 60.0]]},
+        {"origin": [0, 3, 108], "direction": [1, 0, 0], "solid": [[-75.0, -58.0], [58.0, 75.0]]},
+        {"origin": [3, 3, 0], "direction": [0, 0, 1], "solid": []}
+      ]
+    },
+    {"id": "volume", "type": "volume", "verifies": ["R1", "R2", "R3", "R4", "R5", "R6"], "value": 97224.248},
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+      "reference": "reference.step"
+    }
+  ]
+}

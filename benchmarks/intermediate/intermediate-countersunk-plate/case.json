@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "intermediate-countersunk-plate",
+  "title": "Cover strip with countersunk holes",
+  "level": "intermediate",
+  "domain": "fasteners and spacers",
+  "tags": ["prismatic", "countersink", "fillet"],
+  "prompt": "A cover strip, 100 mm x 40 mm and 8 mm thick, with the four vertical corners rounded to a 6 mm radius. Three 5.5 mm through holes sit on the lengthwise centreline: one at the centre of the strip and one 35 mm to each side of it. All three are countersunk from the same face, 90 degrees included angle, 11 mm diameter at the surface. Other edges are sharp.",
+  "frame": {
+    "description": "One corner of the enclosing rectangle at the origin, length along X, countersinks on the Z = 8 face.",
+    "min": [0.0, 0.0, 0.0],
+    "max": [100.0, 40.0, 8.0]
+  },
+  "requirements": [
+    {"id": "R1", "text": "Strip 100 x 40 x 8 mm"},
+    {"id": "R2", "text": "Vertical corners rounded to 6 mm radius"},
+    {"id": "R3", "text": "Three 5.5 mm through holes on the centreline, 35 mm apart, centred"},
+    {"id": "R4", "text": "90 degree countersinks, 11 mm at the surface, all on one face"},
+    {"id": "R5", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "single-solid", "type": "solid", "verifies": ["R1", "R2", "R3", "R4"], "count": 1},
+    {"id": "overall-size", "type": "size", "verifies": ["R1"], "size": [100.0, 40.0, 8.0]},
+    {
+      "id": "holes",
+      "type": "rounds",
+      "verifies": ["R3", "R4"],
+      "kind": "hole",
+      "features": [
+        {"diameter": 5.5, "from": [15.0, 20.0, 0.0], "to": [15.0, 20.0, 5.25]},
+        {"diameter": 5.5, "from": [50.0, 20.0, 0.0], "to": [50.0, 20.0, 5.25]},
+        {"diameter": 5.5, "from": [85.0, 20.0, 0.0], "to": [85.0, 20.0, 5.25]},
+        {"diameter_from": 5.5, "diameter_to": 11, "from": [15.0, 20.0, 5.25], "to": [15.0, 20.0, 8.0]},
+        {"diameter_from": 5.5, "diameter_to": 11, "from": [50.0, 20.0, 5.25], "to": [50.0, 20.0, 8.0]},
+        {"diameter_from": 5.5, "diameter_to": 11, "from": [85.0, 20.0, 5.25], "to": [85.0, 20.0, 8.0]}
+      ]
+    },
+    {
+      "id": "corners",
+      "type": "rounds",
+      "verifies": ["R2"],
+      "kind": "boss",
+      "features": [
+        {"diameter": 12, "from": [6.0, 6.0, 0.0], "to": [6.0, 6.0, 8.0], "coverage": [0.2, 0.3]},
+        {"diameter": 12, "from": [6.0, 34.0, 0.0], "to": [6.0, 34.0, 8.0], "coverage": [0.2, 0.3]},
+        {"diameter": 12, "from": [94.0, 6.0, 0.0], "to": [94.0, 6.0, 8.0], "coverage": [0.2, 0.3]},
+        {"diameter": 12, "from": [94.0, 34.0, 0.0], "to": [94.0, 34.0, 8.0], "coverage": [0.2, 0.3]}
+      ]
+    },
+    {"id": "volume", "type": "volume", "verifies": ["R1", "R2", "R3", "R4"], "value": 30921.238},
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4", "R5"],
+      "reference": "reference.step"
+    }
+  ]
+}

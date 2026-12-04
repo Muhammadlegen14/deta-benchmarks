@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 200" width="1140" height="200" role="img" aria-label="DETA Benchmarks, an open benchmark suite for automated CAD generation">
+<rect width="1140" height="200" rx="14" fill="#21251e"/>
+<g transform="translate(56 48) scale(1.62)"><path d="M39 12v38h-7v-3c-2 3-5 4-8 4-8 0-13-6-13-15s5-15 13-15c3 0 6 1 8 4V12ZM25 28c-4 0-7 3-7 8s3 8 7 8 7-3 7-8-3-8-7-8Z" fill="#f6f5f1"/><circle cx="49" cy="46" r="5" fill="#dd5730"/></g>
+<text x="190" y="100" font-family="Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="#f6f5f1">DETA Benchmarks</text>
+<text x="192" y="142" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#c9cdc1">An open benchmark suite for automated CAD generation</text>
+</svg>

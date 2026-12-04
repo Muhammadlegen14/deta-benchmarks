@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "advanced-pipe-elbow",
+  "title": "Flanged 90 degree pipe elbow",
+  "level": "advanced",
+  "domain": "piping and pressure",
+  "tags": ["swept", "bend", "bolt-circle", "hollow"],
+  "prompt": "A flanged 90 degree pipe elbow. The pipe is 34 mm outside and 28 mm inside, and its inside stays open from end to end at a constant 28 mm. The first flange face lies on the Z = 0 plane, centred on the origin. From there the pipe centreline runs 20 mm straight up along +Z, turns through 90 degrees towards +X on a 50 mm centreline bend radius, and then runs 20 mm straight along +X to the second flange face. The second flange face is therefore at X = 70, centred at Y = 0, Z = 70. Each end has a round flange, 70 mm in diameter and 8 mm thick, whose outer face is the end of the pipe; the 20 mm straight lengths include the flange thickness. Each flange has four 9 mm bolt holes through it, equally spaced on a 52 mm pitch circle and straddling the axes, so the holes sit at 45 degrees to the plane of the bend. No welds, gaskets or fillets.",
+  "frame": {
+    "description": "First flange face on Z = 0 centred on the origin, second on X = 70 centred at Z = 70, bend in the XZ plane.",
+    "min": [-35.0, -35.0, 0.0],
+    "max": [70.0, 35.0, 105.0]
+  },
+  "requirements": [
+    {"id": "R1", "text": "Pipe 34 mm outside and 28 mm inside, open throughout"},
+    {
+      "id": "R2",
+      "text": "90 degree bend with 50 mm centreline radius from +Z to +X, 20 mm straight at each end"
+    },
+    {"id": "R3", "text": "Flanges 70 mm diameter, 8 mm thick, at both ends"},
+    {
+      "id": "R4",
+      "text": "Four 9 mm holes per flange on a 52 mm pitch circle, at 45 degrees to the bend plane"
+    },
+    {"id": "R5", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "single-solid", "type": "solid", "verifies": ["R1", "R2", "R3", "R4"], "count": 1},
+    {"id": "overall-size", "type": "size", "verifies": ["R2", "R3"], "size": [105.0, 70.0, 105.0]},
+    {
+      "id": "bores-and-bolts",
+      "type": "rounds",
+      "verifies": ["R1", "R4"],
+      "kind": "hole",
+      "features": [
+        {"diameter": 28, "from": [0.0, 0.0, 0.0], "to": [0.0, 0.0, 20.0]},
+        {"diameter": 28, "from": [50.0, 0.0, 70.0], "to": [70.0, 0.0, 70.0]},
+        {"diameter": 9, "from": [18.3848, 18.3848, 0.0], "to": [18.3848, 18.3848, 8.0]},
+        {"diameter": 9, "from": [18.3848, -18.3848, 0.0], "to": [18.3848, -18.3848, 8.0]},
+        {"diameter": 9, "from": [-18.3848, 18.3848, 0.0], "to": [-18.3848, 18.3848, 8.0]},
+        {"diameter": 9, "from": [-18.3848, -18.3848, 0.0], "to": [-18.3848, -18.3848, 8.0]},
+        {"diameter": 9, "from": [62.0, 18.3848, 88.3848], "to": [70.0, 18.3848, 88.3848]},
+        {"diameter": 9, "from": [62.0, 18.3848, 51.6152], "to": [70.0, 18.3848, 51.6152]},
+        {"diameter": 9, "from": [62.0, -18.3848, 88.3848], "to": [70.0, -18.3848, 88.3848]},
+        {"diameter": 9, "from": [62.0, -18.3848, 51.6152], "to": [70.0, -18.3848, 51.6152]}
+      ]
+    },
+    {
+      "id": "flanges-and-pipe",
+      "type": "rounds",
+      "verifies": ["R1", "R2", "R3"],
+      "kind": "boss",
+      "features": [
+        {"diameter": 70, "from": [0.0, 0.0, 0.0], "to": [0.0, 0.0, 8.0]},
+        {"diameter": 34, "from": [0.0, 0.0, 8.0], "to": [0.0, 0.0, 20.0]},
+        {"diameter": 34, "from": [50.0, 0.0, 70.0], "to": [62.0, 0.0, 70.0]},
+        {"diameter": 70, "from": [62.0, 0.0, 70.0], "to": [70.0, 0.0, 70.0]}
+      ]
+    },
+    {
+      "id": "bend-section",
+      "type": "section",
+      "verifies": ["R1", "R2"],
+      "origin": [50, 0, 20],
+      "normal": [1, 0, 1],
+      "area": 292.1681
+    },
+    {
+      "id": "bend-wall",
+      "type": "probes",
+      "verifies": ["R1", "R2"],
+      "lines": [{"origin": [50, 0, 20], "direction": [-1, 0, 1], "solid": [[33.0, 36.0], [64.0, 67.0]]}]
+    },
+    {"id": "volume", "type": "volume", "verifies": ["R1", "R2", "R3", "R4"], "value": 77610.542},
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4", "R5"],
+      "reference": "reference.step"
+    }
+  ]
+}

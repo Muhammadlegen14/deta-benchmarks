@@ -1,0 +1,24 @@
+name: The grader is wrong
+description: A correct part was rejected, or a wrong part was accepted
+labels: [grader]
+body:
+  - type: input
+    id: case
+    attributes: { label: Case id, placeholder: intermediate-pipe-flange }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: CAD system and version that wrote the file }
+    validations: { required: true }
+  - type: textarea
+    id: output
+    attributes:
+      label: Output of `deta-bench check <case> <file>`
+      render: text
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: Why the grade is wrong
+      description: Attach the STEP file as a .zip. Remove names and company data from it first.
+    validations: { required: true }

@@ -1,0 +1,19 @@
+name: Propose a case
+description: Suggest a part or assembly for the suite
+labels: [case]
+body:
+  - type: textarea
+    id: task
+    attributes: { label: Task text, description: Every checked dimension must be stated. }
+    validations: { required: true }
+  - type: textarea
+    id: value
+    attributes: { label: What does it test that existing cases do not? }
+    validations: { required: true }
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Origin
+      options:
+        - label: This is my own design or uses only public-domain dimensions. It is not a customer, employer or vendor part.
+          required: true

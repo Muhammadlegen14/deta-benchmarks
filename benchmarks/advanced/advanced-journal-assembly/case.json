@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "advanced-journal-assembly",
+  "title": "Pin running in a flanged bushing",
+  "level": "advanced",
+  "domain": "power transmission",
+  "tags": ["assembly", "clearance", "multi-body"],
+  "prompt": "A two-part assembly in one STEP file: a flanged plain bushing with a pin through it, as two separate solids that do not touch. The bushing is 20 mm long in total, 24 mm outside diameter, with a flange 32 mm in diameter and 3 mm thick at one end (the flange is included in the 20 mm). Its bore is 16.10 mm straight through. One 3 mm oil hole goes radially through one wall only, towards +X, centred 12 mm from the outer face of the flange. The pin is solid, 16.00 mm in diameter and 40 mm long, with a 1 mm x 45 degree chamfer at each end. Place the pin exactly on the bushing axis, along Z, sticking out 10 mm beyond each end of the bushing. That leaves an even 0.05 mm gap all round.",
+  "frame": {
+    "description": "Common axis along Z, flange end face of the bushing at Z = 0, oil hole towards +X.",
+    "min": [-16.0, -16.0, -10.0],
+    "max": [16.0, 16.0, 30.0]
+  },
+  "requirements": [
+    {"id": "R1", "text": "Two separate solids that do not touch"},
+    {"id": "R2", "text": "Bushing 24 mm outside, 20 mm long, with a 32 mm x 3 mm flange at one end"},
+    {"id": "R3", "text": "Bushing bore 16.10 mm"},
+    {"id": "R4", "text": "Radial 3 mm oil hole through one wall, 12 mm from the flange face"},
+    {"id": "R5", "text": "Pin 16.00 mm diameter, 40 mm long, 1 mm x 45 degree chamfers"},
+    {"id": "R6", "text": "Pin coaxial with the bushing, 10 mm proud at each end, 0.05 mm gap all round"},
+    {"id": "R7", "text": "No other features: edges are sharp unless the task says otherwise"}
+  ],
+  "checks": [
+    {"id": "two-solids", "type": "solid", "verifies": ["R1", "R2", "R3", "R4", "R5", "R6"], "count": 2},
+    {"id": "overall-size", "type": "size", "verifies": ["R5", "R6"], "size": [32.0, 32.0, 40.0]},
+    {"id": "running-clearance", "type": "gap", "verifies": ["R1", "R6"], "distance": 0.05, "tolerance": 0.002},
+    {
+      "id": "bores",
+      "type": "rounds",
+      "verifies": ["R3", "R4"],
+      "kind": "hole",
+      "features": [
+        {"diameter": 16.1, "from": [0.0, 0.0, 0.0], "to": [0.0, 0.0, 20.0]},
+        {"diameter": 3, "from": [7.909, 0.0, 12.0], "to": [12.0, 0.0, 12.0]}
+      ]
+    },
+    {
+      "id": "outsides",
+      "type": "rounds",
+      "verifies": ["R2", "R5", "R6"],
+      "kind": "boss",
+      "features": [
+        {"diameter": 32, "from": [0.0, 0.0, 0.0], "to": [0.0, 0.0, 3.0]},
+        {"diameter": 24, "from": [0.0, 0.0, 3.0], "to": [0.0, 0.0, 20.0]},
+        {"diameter": 16, "from": [0.0, 0.0, -9.0], "to": [0.0, 0.0, 29.0]},
+        {"diameter_from": 14, "diameter_to": 16, "from": [0.0, 0.0, -10.0], "to": [0.0, 0.0, -9.0]},
+        {"diameter_from": 16, "diameter_to": 14, "from": [0.0, 0.0, 29.0], "to": [0.0, 0.0, 30.0]}
+      ]
+    },
+    {
+      "id": "volume",
+      "type": "volume",
+      "verifies": ["R1", "R2", "R3", "R4", "R5", "R6"],
+      "bodies": [7994.306, 6003.698]
+    },
+    {
+      "id": "whole-surface",
+      "type": "surface",
+      "verifies": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+      "reference": "reference.step"
+    }
+  ]
+}
