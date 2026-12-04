@@ -9,7 +9,7 @@ description = "An open benchmark suite for automated CAD generation: natural-lan
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [{ name = "Abdullah Imran" }]
 keywords = ["cad", "benchmark", "step", "computational-geometry", "mechanical-engineering", "text-to-cad"]
 classifiers = [
@@ -20,14 +20,14 @@ classifiers = [
   "Topic :: Scientific/Engineering",
 ]
 dependencies = [
-  "cadquery-ocp>=7.8,<8",
+  "cadquery-ocp>=7.9.3,<8",
   "jsonschema>=4.18",
   "numpy>=1.24",
 ]
 
 [project.optional-dependencies]
 # CadQuery builds the reference models. The grader does not use it.
-dev = ["cadquery>=2.6,<3", "pytest>=8", "ruff>=0.6"]
+dev = ["cadquery>=2.8,<3", "pytest>=8", "ruff>=0.6"]
 
 [project.scripts]
 deta-bench = "deta_benchmarks.cli:main"

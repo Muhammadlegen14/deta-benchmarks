@@ -33,7 +33,7 @@ matter how it was modelled. DETA Benchmarks is an attempt at that, small enough 
 
 ## Quick start
 
-Requires Python 3.10 to 3.13.
+Requires Python 3.11 to 3.13.
 
 ```bash
 git clone https://github.com/Muhammadlegen14/deta-benchmarks.git

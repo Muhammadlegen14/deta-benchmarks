@@ -118,5 +118,5 @@ Do not give a system under test access to this repository's `benchmarks/`, `refe
 - The surface comparison uses sample points: five along each edge and up to sixteen on each face. A shallow dent within
   one smooth face, with no edge around it, could fall between them.
 - `rounds` measures angular coverage in 5 degree steps, which is enough to tell full, half and quarter rounds apart.
-- All measurement uses Open CASCADE Technology. Hand-derived values guard against errors in the volume and section
+- All measurement uses Open CASCADE Technology 7.9. Hand-derived values guard against errors in the volume and section
   results, but a translation defect specific to that kernel could affect the grading of unusual files.
