@@ -20,7 +20,7 @@ classifiers = [
   "Topic :: Scientific/Engineering",
 ]
 dependencies = [
-  "cadquery-ocp>=7.9.3,<8",
+  "cadquery-ocp>=7.9.3,<9",
   "jsonschema>=4.18",
   "numpy>=1.24",
 ]
